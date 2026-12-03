@@ -3,10 +3,11 @@ import datosAgosto from "./datos-agosto-2026.json";
 import datosSeptiembre from "./datos-septiembre-2026.json";
 import datosOctubre from "./datos-octubre-2026-pdf-14oct.json";
 import datosNoviembre from "./datos-noviembre-2026-pdf-6nov.json";
+import datosDiciembre from "./datos-diciembre-2026.json";
 import { CuadranteMensual, OperadorCuadrante, OperadorJson } from "./tipos";
 
 /** Fecha de incorporación de los últimos cuadrantes oficiales disponibles. */
-export const FECHA_ACTUALIZACION_CUADRANTES = "7 de noviembre de 2026";
+export const FECHA_ACTUALIZACION_CUADRANTES = "3 de diciembre de 2026";
 
 /** Días abreviados utilizados en la cabecera del calendario de escritorio. */
 export const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
@@ -37,6 +38,11 @@ const normalizarOperadores = (operadores: OperadorJson[]): OperadorCuadrante[] =
 
 /** Meses oficiales disponibles, ordenados del más reciente al más antiguo. */
 export const CUADRANTES: CuadranteMensual[] = [
+  {
+    id: "diciembre-2026", mes: "diciembre", mesMayusculas: "DICIEMBRE", numeroMes: 12, anio: 2026,
+    desplazamientoPrimerDia: 1,
+    operadores: normalizarOperadores(datosDiciembre as OperadorJson[]),
+  },
   {
     id: "noviembre-2026", mes: "noviembre", mesMayusculas: "NOVIEMBRE", numeroMes: 11, anio: 2026,
     // Noviembre de 2026 comienza en domingo: seis huecos desde una semana que empieza en lunes.
